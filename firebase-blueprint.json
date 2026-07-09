@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Muzakki": {
+      "title": "Muzakki",
+      "description": "Orang yang membayar zakat",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string" },
+        "nik": { "type": "string" },
+        "alamat": { "type": "string" },
+        "nomorHp": { "type": "string" },
+        "jenisKelamin": { "type": "string", "enum": ["Laki-laki", "Perempuan"] },
+        "jenisZakat": { "type": "string", "enum": ["Zakat Fitrah", "Zakat Maal", "Zakat Profesi", "Lainnya"] },
+        "catatan": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["nama", "alamat", "nomorHp", "jenisKelamin", "jenisZakat", "createdAt"]
+    },
+    "Mustahik": {
+      "title": "Mustahik",
+      "description": "Penerima zakat, infaq, atau shodaqoh",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string" },
+        "kategoriAsnaf": { "type": "string", "enum": ["Fakir", "Miskin", "Amil", "Muallaf", "Riqab", "Gharimin", "Fisabilillah", "Ibnu Sabil"] },
+        "alamat": { "type": "string" },
+        "nomorHp": { "type": "string" },
+        "status": { "type": "string", "enum": ["Aktif", "Tidak Aktif"] },
+        "catatan": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["nama", "kategoriAsnaf", "alamat", "nomorHp", "status", "createdAt"]
+    },
+    "ZakatTransaction": {
+      "title": "ZakatTransaction",
+      "description": "Transaksi penerimaan zakat",
+      "type": "object",
+      "properties": {
+        "nomorTransaksi": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "namaMuzakki": { "type": "string" },
+        "jenisZakat": { "type": "string", "enum": ["Zakat Fitrah", "Zakat Maal", "Zakat Profesi", "Lainnya"] },
+        "nominal": { "type": "number" },
+        "metodePembayaran": { "type": "string", "enum": ["Tunai", "Transfer Bank", "E-Wallet", "Lainnya"] },
+        "status": { "type": "string", "enum": ["Berhasil", "Pending", "Dibatalkan"] },
+        "keterangan": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["nomorTransaksi", "tanggal", "namaMuzakki", "jenisZakat", "nominal", "metodePembayaran", "status", "createdAt"]
+    },
+    "InfaqTransaction": {
+      "title": "InfaqTransaction",
+      "description": "Transaksi penerimaan infaq",
+      "type": "object",
+      "properties": {
+        "nomorTransaksi": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "namaDonatur": { "type": "string" },
+        "nominal": { "type": "number" },
+        "metodePembayaran": { "type": "string", "enum": ["Tunai", "Transfer Bank", "E-Wallet", "Lainnya"] },
+        "keterangan": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["nomorTransaksi", "tanggal", "namaDonatur", "nominal", "metodePembayaran", "createdAt"]
+    },
+    "ShodaqohTransaction": {
+      "title": "ShodaqohTransaction",
+      "description": "Transaksi penerimaan shodaqoh",
+      "type": "object",
+      "properties": {
+        "nomorTransaksi": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "namaDonatur": { "type": "string" },
+        "nominal": { "type": "number" },
+        "metodePembayaran": { "type": "string", "enum": ["Tunai", "Transfer Bank", "E-Wallet", "Lainnya"] },
+        "keterangan": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["nomorTransaksi", "tanggal", "namaDonatur", "nominal", "metodePembayaran", "createdAt"]
+    },
+    "Penyaluran": {
+      "title": "Penyaluran",
+      "description": "Transaksi penyaluran dana ke mustahik/asnaf",
+      "type": "object",
+      "properties": {
+        "tanggal": { "type": "string" },
+        "namaPenerima": { "type": "string" },
+        "kategoriAsnaf": { "type": "string", "enum": ["Fakir", "Miskin", "Amil", "Muallaf", "Riqab", "Gharimin", "Fisabilillah", "Ibnu Sabil", "Lainnya"] },
+        "sumberDana": { "type": "string", "enum": ["Zakat", "Infaq", "Shodaqoh"] },
+        "nominal": { "type": "number" },
+        "keterangan": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["tanggal", "namaPenerima", "kategoriAsnaf", "sumberDana", "nominal", "createdAt"]
+    }
+  },
+  "firestore": {
+    "muzakki": {
+      "schema": "Muzakki",
+      "description": "Koleksi data Muzakki"
+    },
+    "mustahik": {
+      "schema": "Mustahik",
+      "description": "Koleksi data Mustahik"
+    },
+    "zakat": {
+      "schema": "ZakatTransaction",
+      "description": "Koleksi data Transaksi Zakat"
+    },
+    "infaq": {
+      "schema": "InfaqTransaction",
+      "description": "Koleksi data Transaksi Infaq"
+    },
+    "shodaqoh": {
+      "schema": "ShodaqohTransaction",
+      "description": "Koleksi data Transaksi Shodaqoh"
+    },
+    "penyaluran": {
+      "schema": "Penyaluran",
+      "description": "Koleksi data Penyaluran Dana"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sistem Manajemen ZIS",
+  "description": "Sistem Manajemen Zakat, Infaq, dan Shodaqoh (ZIS) terintegrasi dengan Firebase, pencatatan muzakki, mustahik, transaksi, penyaluran, export PDF/Excel, dan import Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
